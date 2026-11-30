@@ -984,19 +984,24 @@ function formatExact(n) {
   if (n === null || n === undefined || isNaN(n)) return '0';
   const num = Number(n);
   if (!Number.isFinite(num)) return '0';
-  // Tránh sai số dấu phẩy động ở mức 1e-12 khi hiển thị số thực không làm tròn
-  const clean = Math.abs(num - Math.round(num)) < 1e-11 ? Math.round(num) : num;
-  const parts = String(clean).split('.');
+  // Chỉ làm tròn gọn khi hiển thị (tối đa 2 chữ số thập phân, bỏ số 0 thừa), giữ nguyên giá trị gốc khi tính toán
+  const roundedDisplay = Math.round((num + Number.EPSILON) * 100) / 100;
+  const parts = String(roundedDisplay).split('.');
   const intPart = Number(parts[0]).toLocaleString('en-US');
   return parts.length > 1 ? `${intPart}.${parts[1]}` : intPart;
 }
 
 function formatNetSalaryDecimal(n) {
-  return formatExact(n);
+  return formatNum(n);
 }
 
 function formatNum(n) {
-  return formatExact(n);
+  if (n === null || n === undefined || isNaN(n)) return '0';
+  const num = Number(n);
+  if (!Number.isFinite(num)) return '0';
+  // Phần tiền hiển thị không có số thập phân (chỉ làm tròn khi hiển thị, không đổi logic tính toán)
+  const roundedInt = Math.round(num + Number.EPSILON);
+  return Number(roundedInt).toLocaleString('en-US');
 }
 
 function parseNum(str) {
@@ -1165,7 +1170,7 @@ function renderAll() {
     cur.setDate(cur.getDate() + 1);
   }
   const stdHours = workDays * 8;
-  document.getElementById('valStdHours').textContent = stdHours;
+  document.getElementById('valStdHours').textContent = formatExact(stdHours);
   document.getElementById('stdHoursBadge').textContent = '';
 
   const hourlyRate = stdHours > 0 ? (state.baseSalary / stdHours) : 0;
@@ -1312,11 +1317,11 @@ function renderAll() {
   const nightHours = (count12Night * 8) + (count8Night * 8) + (count12ODNight * 8);
 
   const normalEl = document.getElementById('valNormalWorkHours');
-  if (normalEl) normalEl.textContent = normalWorkHours;
-  document.getElementById('valActualHours').textContent = actualHours;
-  document.getElementById('valPaidLeaveHours').textContent = paidLeaveHours;
-  document.getElementById('valTotalOT').textContent = totalOTHours;
-  document.getElementById('valNightHours').textContent = nightHours;
+  if (normalEl) normalEl.textContent = formatExact(normalWorkHours);
+  document.getElementById('valActualHours').textContent = formatExact(actualHours);
+  document.getElementById('valPaidLeaveHours').textContent = formatExact(paidLeaveHours);
+  document.getElementById('valTotalOT').textContent = formatExact(totalOTHours);
+  document.getElementById('valNightHours').textContent = formatExact(nightHours);
 
   // (1) Base salary (làm tròn xuống phần nguyên)
   const item1 = Math.floor(state.baseSalary);
