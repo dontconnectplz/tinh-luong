@@ -980,17 +980,23 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+function formatExact(n) {
+  if (n === null || n === undefined || isNaN(n)) return '0';
+  const num = Number(n);
+  if (!Number.isFinite(num)) return '0';
+  // Tránh sai số dấu phẩy động ở mức 1e-12 khi hiển thị số thực không làm tròn
+  const clean = Math.abs(num - Math.round(num)) < 1e-11 ? Math.round(num) : num;
+  const parts = String(clean).split('.');
+  const intPart = Number(parts[0]).toLocaleString('en-US');
+  return parts.length > 1 ? `${intPart}.${parts[1]}` : intPart;
+}
+
 function formatNetSalaryDecimal(n) {
-  if (n === null || n === undefined || isNaN(n)) return '0.0';
-  return Number(n).toLocaleString('en-US', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
+  return formatExact(n);
 }
 
 function formatNum(n) {
-  if (n === null || n === undefined || isNaN(n)) return '0';
-  return Math.round(n).toLocaleString('en-US');
+  return formatExact(n);
 }
 
 function parseNum(str) {
@@ -1274,7 +1280,7 @@ function renderAll() {
       if (currentViewMode === 'Tiền') {
         valHtml = `<div class="day-val money-mode">${formatNum(cellMoney)} đ</div>`;
       } else {
-        valHtml = `<div class="day-val">${cellConvertedHours.toFixed(2)} giờ</div>`;
+        valHtml = `<div class="day-val">${formatExact(cellConvertedHours)} giờ</div>`;
       }
     }
 
@@ -1312,15 +1318,15 @@ function renderAll() {
   document.getElementById('valTotalOT').textContent = totalOTHours;
   document.getElementById('valNightHours').textContent = nightHours;
 
-  // (1) Base salary
-  const item1 = state.baseSalary;
+  // (1) Base salary (làm tròn xuống phần nguyên)
+  const item1 = Math.floor(state.baseSalary);
 
-  // (2) OT + 12h shift extra hours + non-T converted hours
+  // (2) OT + 12h shift extra hours + non-T converted hours (làm tròn xuống từng mục trước khi cộng)
   const extra12Hours = (count12Day * 2 * 0.5) + (count12Night * 2 * 0.8);
-  const item2 = (extra12Hours + sumNonTConvertedHours) * hourlyRate;
+  const item2 = Math.floor((extra12Hours + sumNonTConvertedHours) * hourlyRate);
 
   // (3) Night shift allowance (30% of 8h for [12] 18:00 - 06:00, [8] 22:00 - 06:00, and [12OD] 18:00 - 06:00)
-  const item3 = nightHours * 0.3 * hourlyRate;
+  const item3 = Math.floor(nightHours * 0.3 * hourlyRate);
 
   // (4) Allowances
   const birthdayAutoBonus = countPSN * 500000;
@@ -1338,12 +1344,12 @@ function renderAll() {
   } else {
     state.lastAutoHoliday = birthdayAutoBonus;
   }
-  const mealAllow = (count12Night + count12ONight + countExtraMealShifts) * 30000;
-  const item4 = state.allowTravel + state.allowAttend + mealAllow + state.allowHoliday + state.allowPhone;
+  const mealAllow = Math.floor((count12Night + count12ONight + countExtraMealShifts) * 30000);
+  const item4 = Math.floor(state.allowTravel + state.allowAttend + mealAllow + state.allowHoliday + state.allowPhone);
 
-  // (5) Deductions
-  const dedBHXH = state.bhxhBase * 0.105;
-  const dedUnion = state.bhxhBase * 0.005;
+  // (5) Deductions (làm tròn xuống từng khoản trước khi cộng)
+  const dedBHXH = Math.floor(state.bhxhBase * 0.105);
+  const dedUnion = Math.floor(state.bhxhBase * 0.005);
   const item5 = dedBHXH + dedUnion;
 
   const hasBaseSalary = state.baseSalary > 0;
@@ -1631,6 +1637,16 @@ function mapRawEntryToShiftCode(entry, isSunday) {
   }
 
   const nonSunPool = SHIFTS.filter(s => s.day_type !== 'CN' && !s.code.includes('[8CN]') && !s.code.includes('[12CN]'));
+
+  // [0] Công làm việc bình thường có giờ OT: OT ngày 8.0 -> [8O] 06:00 - 14:00; OT đêm 8.0 -> [8O] 22:00 - 06:00
+  if (!isSunday && !hasHolidayTag && !hasPaidLeaveTag) {
+    if (otNightVal !== null && otNightVal === 8 && (!otDayVal || otDayVal === 0)) {
+      return '[8O] 22:00 - 06:00';
+    }
+    if (otDayVal !== null && otDayVal === 8 && (!otNightVal || otNightVal === 0)) {
+      return '[8O] 06:00 - 14:00';
+    }
+  }
 
   if (!timeRange) {
     if (hasHolidayTag) return '[8L]';
