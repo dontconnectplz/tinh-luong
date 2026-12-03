@@ -215,7 +215,24 @@
     background: var(--surface); padding: 10px 16px; border-radius: 10px;
     border: 1px solid var(--border); margin-bottom: 16px; font-size: 0.84rem;
   }
-  .quickbar span { color: var(--text-muted); font-weight: 600; }
+  .quick-salary-box {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 8px;
+  }
+  .quick-salary-box label {
+    font-size: 0.8rem; font-weight: 600; color: var(--header-text);
+    white-space: nowrap;
+  }
+  .quick-salary-input {
+    width: 150px; background: var(--input-bg); color: var(--input-text);
+    border: 1px solid var(--primary); border-radius: 6px;
+    padding: 4px 8px; text-align: right; font-weight: 700; font-size: 0.82rem;
+    outline: none;
+  }
+  .quick-salary-input::placeholder {
+    font-style: italic; font-weight: 500; color: var(--text-muted);
+  }
   .chip {
     background: var(--surface2); border: 1px solid var(--border); color: var(--badge-text);
     padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; transition: 0.15s;
@@ -231,56 +248,152 @@
     background: rgba(59, 130, 246, 0.24);
     border-color: var(--primary);
   }
+  .chip-cfg {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .chip-cfg:hover {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: var(--accent);
+  }
 
-  /* JSON Paste Modal */
-  .modal-backdrop {
-    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72);
-    z-index: 900; align-items: center; justify-content: center; padding: 16px;
+  /* Compact Collapsible Base Coefficient Config Space + Live Coeff Table */
+  .coeff-config-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--card-shadow);
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-card {
-    width: 100%; max-width: 680px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-    box-shadow: var(--popover-shadow); display: flex; flex-direction: column; gap: 12px;
-    max-height: 90vh; overflow-y: auto;
+  .coeff-config-panel.open { display: block; }
+  .coeff-cfg-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
   }
-  .modal-head {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  .coeff-cfg-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--title-color);
   }
-  .modal-head h3 { font-size: 1.02rem; font-weight: 700; color: var(--title-color); }
-  .modal-close {
-    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-    width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 700;
+  .coeff-cfg-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
   }
-  .modal-close:hover { background: var(--hover-surface); }
-  .json-textarea {
-    width: 100%; min-height: 190px; background: var(--input-bg); color: var(--input-text);
-    border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.78rem; line-height: 1.45; resize: vertical; outline: none;
+  .coeff-cfg-actions .btn {
+    padding: 5px 9px;
+    font-size: 0.78rem;
   }
-  .json-textarea:focus { border-color: var(--primary); }
-  .modal-options {
-    display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--header-text);
+  .coeff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+    gap: 8px;
   }
-  .modal-options label {
-    display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;
+  @media (max-width: 900px) {
+    .coeff-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  .modal-status {
-    font-size: 0.8rem; padding: 8px 10px; border-radius: 8px;
-    background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted);
+  @media (max-width: 520px) {
+    .coeff-grid { grid-template-columns: 1fr; }
   }
-  .modal-status.ok {
-    border-color: rgba(16, 185, 129, 0.45); color: var(--accent);
-    background: rgba(16, 185, 129, 0.08);
+  .coeff-group-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
-  .modal-status.err {
-    border-color: rgba(239, 68, 68, 0.45); color: var(--deduct-color);
-    background: rgba(239, 68, 68, 0.08);
+  .coeff-group-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--title-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
-  .modal-actions {
-    display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding-top: 4px;
+  .coeff-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--header-text);
+  }
+  .coeff-input {
+    width: 72px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 6px;
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .coeff-input:focus {
+    border-color: var(--primary);
+    outline: none;
+  }
+  .coeff-table-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .coeff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .coeff-table th, .coeff-table td {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .coeff-table th {
+    background: var(--surface2);
+    color: var(--header-text);
+    font-weight: 700;
+  }
+  .coeff-table tbody tr:nth-child(odd) {
+    background: #141e30;
+  }
+  .coeff-table tbody tr:nth-child(even) {
+    background: #1b283d;
+  }
+  body.light-theme .coeff-table tbody tr:nth-child(odd) {
+    background: #ffffff;
+  }
+  body.light-theme .coeff-table tbody tr:nth-child(even) {
+    background: #d8dee6;
+  }
+  .coeff-table tbody tr:hover {
+    background: #273852;
+  }
+  body.light-theme .coeff-table tbody tr:hover {
+    background: #c2cbd6;
+  }
+  .coeff-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+    color: var(--row-text);
+  }
+  .coeff-table td.num {
+    font-weight: 700;
+    color: var(--accent);
   }
 
   /* Calendar Grid */
@@ -540,6 +653,16 @@
       padding: 10px 12px;
       gap: 8px;
     }
+    .quick-salary-box {
+      width: 100%;
+      justify-content: space-between;
+      padding: 6px 10px;
+    }
+    .quick-salary-input {
+      width: 145px;
+      padding: 6px 8px;
+      font-size: 0.84rem;
+    }
     .quickbar .chip {
       width: 100%;
       text-align: center;
@@ -674,10 +797,79 @@
   </div>
 
   <div class="quickbar">
-    <span>Điền nhanh :</span>
+    <div class="quick-salary-box">
+      <label for="inpBaseSalaryTop">Lương cơ bản</label>
+      <input type="text" class="quick-salary-input" id="inpBaseSalaryTop" placeholder="Nhập lương cơ bản..." oninput="onBaseSalarySync(this)">
+    </div>
     <button class="chip chip-json" id="btnLoadJsonClipboard" onclick="loadJsonFromClipboardDirect()">⚡ Nạp dữ liệu</button>
     <button class="chip" id="btnAutoFill" onclick="quickAutoFillCycle()">+ Tự động điền ca kỳ công (48h/tuần)</button>
     <button class="chip chip-undo" id="btnUndoFill" onclick="undoLastAutoFill()" disabled title="Hoàn tác các ngày vừa được tự động điền">↺ Hoàn tác lần điền gần nhất</button>
+    <button class="chip chip-cfg" id="btnToggleCoeffConfig" onclick="toggleCoeffConfigPanel()" aria-expanded="false">⚙ Cấu hình hệ số cơ bản</button>
+  </div>
+
+  <!-- Không gian cấu hình hệ số cơ bản (mặc định ẩn cho gọn) -->
+  <div class="coeff-config-panel" id="coeffConfigPanel">
+    <div class="coeff-cfg-head">
+      <div class="coeff-cfg-title">Cấu hình hệ số</div>
+      <div class="coeff-cfg-actions">
+        <button type="button" class="btn" onclick="resetBaseCoeffsDefault()">↺ Mặc định</button>
+        <button type="button" class="btn" onclick="toggleCoeffConfigPanel(false)">Ẩn</button>
+      </div>
+    </div>
+
+    <div class="coeff-grid">
+      <div class="coeff-group-card">
+        <div class="coeff-group-title"><span>Thường (T)</span><span class="tag-type tag-T">T</span></div>
+        <div class="coeff-field">
+          <label for="cfg_T_day">Ngày</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_T_day" oninput="onBaseCoeffInput()">
+        </div>
+        <div class="coeff-field">
+          <label for="cfg_T_night">Đêm</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_T_night" oninput="onBaseCoeffInput()">
+        </div>
+      </div>
+
+      <div class="coeff-group-card">
+        <div class="coeff-group-title"><span>OT (O)</span><span class="tag-type tag-O">O</span></div>
+        <div class="coeff-field">
+          <label for="cfg_O_day">Ngày</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_O_day" oninput="onBaseCoeffInput()">
+        </div>
+        <div class="coeff-field">
+          <label for="cfg_O_night">Đêm</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_O_night" oninput="onBaseCoeffInput()">
+        </div>
+      </div>
+
+      <div class="coeff-group-card">
+        <div class="coeff-group-title"><span>Chủ nhật (CN)</span><span class="tag-type tag-CN">CN</span></div>
+        <div class="coeff-field">
+          <label for="cfg_CN_day">Ngày</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_CN_day" oninput="onBaseCoeffInput()">
+        </div>
+        <div class="coeff-field">
+          <label for="cfg_CN_night">Đêm</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_CN_night" oninput="onBaseCoeffInput()">
+        </div>
+      </div>
+
+      <div class="coeff-group-card">
+        <div class="coeff-group-title"><span>Lễ (L)</span><span class="tag-type tag-L">L</span></div>
+        <div class="coeff-field">
+          <label for="cfg_L_day">Ngày</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_L_day" oninput="onBaseCoeffInput()">
+        </div>
+        <div class="coeff-field">
+          <label for="cfg_L_night">Đêm</label>
+          <input type="number" step="0.05" min="0" class="coeff-input" id="cfg_L_night" oninput="onBaseCoeffInput()">
+        </div>
+      </div>
+    </div>
+
+    <div class="coeff-table-wrap">
+      <table class="coeff-table" id="currentCoeffTable"></table>
+    </div>
   </div>
 
   <div class="calendar-wrapper">
@@ -765,7 +957,7 @@
       </h2>
       <div class="stat-row">
         <span class="stat-label"><strong>(1) Lương cơ bản (Tự nhập)</strong></span>
-        <input type="text" class="num-input" id="inpBaseSalary" placeholder="Nhập lương cơ bản..." oninput="onMoneyInput(this)">
+        <input type="text" class="num-input" id="inpBaseSalary" placeholder="Nhập lương cơ bản..." oninput="onBaseSalarySync(this)">
       </div>
       <div class="stat-row" style="gap:16px;">
         <span class="stat-label" style="flex:1; max-width:340px; line-height:1.45;"><strong>(2) tổng thu nhập làm ngoài giờ + Giờ bổ sung theo hệ số + Giờ bổ sung vắt ca ngày lễ, ngày OFF</strong></span>
@@ -784,10 +976,8 @@
         <input type="text" class="num-input secondary" id="inpAllowAttend" value="200,000" oninput="onMoneyInput(this)">
       </div>
       <div class="stat-row">
-        <div>
-          <span class="stat-label">Tiền cơm</span>
-        </div>
-        <span class="stat-value" id="valAllowMeal">0 đ</span>
+        <span class="stat-label">Tiền cơm</span>
+        <span class="stat-value" id="valAllowMeal" style="width:145px; text-align:right; padding-right:11px; box-sizing:border-box;">0</span>
       </div>
       <div class="stat-row">
         <span class="stat-label">Sinh nhật + Lễ</span>
@@ -817,15 +1007,354 @@
 <div class="toast" id="toast">Đã lưu dữ liệu!</div>
 
 <script>
-const SHIFTS = [{"code": "[8] 06:00 - 14:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[8] 14:00 - 22:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[8] 22:00 - 06:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": 1.3, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[12] 06:00 - 18:00", "desc": "Công làm việc ngày thường", "hours": 12, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[12] 18:00 - 06:00", "desc": "Công làm việc ngày thường", "hours": 12, "coeff_base": 1.2, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[12OD] 18:00 - 06:00", "desc": "OT ngày (18:00-22:00) : 4.00 - OT đêm : 0.00", "hours": 12, "coeff_base": (41 / 30), "day_type": "O", "ot_day": 4.0, "ot_night": 0.0}, {"code": "[12ON] 06:00 - 18:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 12, "coeff_base": (7 / 6), "day_type": "O", "ot_day": 4.0, "ot_night": 0.0}, {"code": "[12O] 06:00 - 18:00", "desc": "OT ngày : 12.00 - OT đêm : 0.00", "hours": 12, "coeff_base": 1.5, "day_type": "O", "ot_day": 12.0, "ot_night": 0.0}, {"code": "[12O] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 8.00", "hours": 12, "coeff_base": 1.9, "day_type": "O", "ot_day": 4.0, "ot_night": 8.0}, {"code": "[4O] 18:00 - 22:00", "desc": "OT ngày : 0.00 - OT đêm : 0.00", "hours": 4, "coeff_base": 1.5, "day_type": "O", "ot_day": 4.0, "ot_night": 0.0}, {"code": "[8O] 06:00 - 14:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 1.5, "day_type": "O", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8O] 14:00 - 22:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 1.5, "day_type": "O", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8O] 22:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 8, "coeff_base": 2.1, "day_type": "O", "ot_day": 0.0, "ot_night": 8.0}, {"code": "[12CN] 06:00 - 18:00", "desc": "OT ngày : 12.00 - OT đêm : 0.00", "hours": 12, "coeff_base": 2.0, "day_type": "CN", "ot_day": 12.0, "ot_night": 0.0}, {"code": "[12CN] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 8.00", "hours": 12, "coeff_base": (13 / 6), "day_type": "CN", "ot_day": 4.0, "ot_night": 8.0}, {"code": "[8CN] 06:00 - 14:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 2.0, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8CN] 14:00 - 22:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 2.0, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8CN] 22:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 8, "coeff_base": 2.25, "day_type": "CN", "ot_day": 0.0, "ot_night": 8.0}, {"code": "[12L] 06:00 - 18:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 12, "coeff_base": 3.0, "day_type": "L", "ot_day": 12.0, "ot_night": 0.0}, {"code": "[12L] 18:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 12, "coeff_base": 3.6, "day_type": "L", "ot_day": 4.0, "ot_night": 8.0}, {"code": "[8L]", "desc": "[8L]", "hours": 8, "coeff_base": 1.0, "day_type": "L", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[8L] 06:00 - 14:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 3.0, "day_type": "L", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8L] 14:00 - 22:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 3.0, "day_type": "L", "ot_day": 8.0, "ot_night": 0.0}, {"code": "[8L] 22:00 - 06:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": 3.9, "day_type": "L", "ot_day": 0.0, "ot_night": 8.0}, {"code": "[12P]", "desc": "[12P]", "hours": 12, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[8P]", "desc": "[8P]", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}, {"code": "[PSN]", "desc": "Nghỉ phép sinh nhật", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0}];
-const MATRIX = {"[PSN]": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[12] 06:00 - 18:00": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[12] 18:00 - 06:00": {"[12] 06:00 - 18:00": 1.2, "[12] 18:00 - 06:00": 1.2, "[12O] 06:00 - 18:00": 1.2, "[12O] 18:00 - 06:00": 1.2, "[8CN] 06:00 - 14:00": 1.25, "[8CN] 14:00 - 22:00": 1.25, "[8CN] 22:00 - 06:00": 1.25, "[12CN] 06:00 - 18:00": 1.25, "[12CN] 18:00 - 06:00": 1.25, "[8] 06:00 - 14:00": 1.2, "[8] 14:00 - 22:00": 1.2, "[8] 22:00 - 06:00": 1.2, "[8O] 06:00 - 14:00": 1.2, "[8O] 14:00 - 22:00": 1.2, "[8O] 22:00 - 06:00": 1.2, "[12ON] 06:00 - 18:00": 1.2, "[12OD] 18:00 - 06:00": 1.2, "[4O] 18:00 - 22:00": 1.2, "[8L] 06:00 - 14:00": 1.85, "[8L] 14:00 - 22:00": 1.85, "[8L] 22:00 - 06:00": 1.85, "[12L] 06:00 - 18:00": 1.85, "[12L] 18:00 - 06:00": 1.85, "[8L]": 1.85, "[8P]": 1.2, "[12P]": 1.2, "[PSN]": 1.2}, "[12O] 06:00 - 18:00": {"[12] 06:00 - 18:00": 1.5, "[12] 18:00 - 06:00": 1.5, "[12O] 06:00 - 18:00": 1.5, "[12O] 18:00 - 06:00": 1.5, "[8CN] 06:00 - 14:00": 1.5, "[8CN] 14:00 - 22:00": 1.5, "[8CN] 22:00 - 06:00": 1.5, "[12CN] 06:00 - 18:00": 1.5, "[12CN] 18:00 - 06:00": 1.5, "[8] 06:00 - 14:00": 1.5, "[8] 14:00 - 22:00": 1.5, "[8] 22:00 - 06:00": 1.5, "[8O] 06:00 - 14:00": 1.5, "[8O] 14:00 - 22:00": 1.5, "[8O] 22:00 - 06:00": 1.5, "[12ON] 06:00 - 18:00": 1.5, "[12OD] 18:00 - 06:00": 1.5, "[4O] 18:00 - 22:00": 1.5, "[8L] 06:00 - 14:00": 1.5, "[8L] 14:00 - 22:00": 1.5, "[8L] 22:00 - 06:00": 1.5, "[12L] 06:00 - 18:00": 1.5, "[12L] 18:00 - 06:00": 1.5, "[8L]": 1.5, "[8P]": 1.5, "[12P]": 1.5, "[PSN]": 1.5}, "[12O] 18:00 - 06:00": {"[12] 06:00 - 18:00": 1.9, "[12] 18:00 - 06:00": 1.9, "[12O] 06:00 - 18:00": 1.9, "[12O] 18:00 - 06:00": 1.9, "[8CN] 06:00 - 14:00": 2.2, "[8CN] 14:00 - 22:00": 2.2, "[8CN] 22:00 - 06:00": 2.2, "[12CN] 06:00 - 18:00": 2.2, "[12CN] 18:00 - 06:00": 2.2, "[8] 06:00 - 14:00": 1.9, "[8] 14:00 - 22:00": 1.9, "[8] 22:00 - 06:00": 1.9, "[8O] 06:00 - 14:00": 1.9, "[8O] 14:00 - 22:00": 1.9, "[8O] 22:00 - 06:00": 1.9, "[12ON] 06:00 - 18:00": 1.9, "[12OD] 18:00 - 06:00": 1.9, "[4O] 18:00 - 22:00": 1.9, "[8L] 06:00 - 14:00": 2.8, "[8L] 14:00 - 22:00": 2.8, "[8L] 22:00 - 06:00": 2.8, "[12L] 06:00 - 18:00": 2.8, "[12L] 18:00 - 06:00": 2.8, "[8L]": 2.8, "[8P]": 1.9, "[12P]": 1.9, "[PSN]": 1.9}, "[8CN] 06:00 - 14:00": {"[12] 06:00 - 18:00": 2.0, "[12] 18:00 - 06:00": 2.0, "[12O] 06:00 - 18:00": 2.0, "[12O] 18:00 - 06:00": 2.0, "[8CN] 06:00 - 14:00": 2.0, "[8CN] 14:00 - 22:00": 2.0, "[8CN] 22:00 - 06:00": 2.0, "[12CN] 06:00 - 18:00": 2.0, "[12CN] 18:00 - 06:00": 2.0, "[8] 06:00 - 14:00": 2.0, "[8] 14:00 - 22:00": 2.0, "[8] 22:00 - 06:00": 2.0, "[8O] 06:00 - 14:00": 2.0, "[8O] 14:00 - 22:00": 2.0, "[8O] 22:00 - 06:00": 2.0, "[12ON] 06:00 - 18:00": 2.0, "[12OD] 18:00 - 06:00": 2.0, "[4O] 18:00 - 22:00": 2.0, "[8L] 06:00 - 14:00": 2.0, "[8L] 14:00 - 22:00": 2.0, "[8L] 22:00 - 06:00": 2.0, "[12L] 06:00 - 18:00": 2.0, "[12L] 18:00 - 06:00": 2.0, "[8L]": 2.0, "[8P]": 2.0, "[12P]": 2.0, "[PSN]": 2.0}, "[8CN] 14:00 - 22:00": {"[12] 06:00 - 18:00": 2.0, "[12] 18:00 - 06:00": 2.0, "[12O] 06:00 - 18:00": 2.0, "[12O] 18:00 - 06:00": 2.0, "[8CN] 06:00 - 14:00": 2.0, "[8CN] 14:00 - 22:00": 2.0, "[8CN] 22:00 - 06:00": 2.0, "[12CN] 06:00 - 18:00": 2.0, "[12CN] 18:00 - 06:00": 2.0, "[8] 06:00 - 14:00": 2.0, "[8] 14:00 - 22:00": 2.0, "[8] 22:00 - 06:00": 2.0, "[8O] 06:00 - 14:00": 2.0, "[8O] 14:00 - 22:00": 2.0, "[8O] 22:00 - 06:00": 2.0, "[12ON] 06:00 - 18:00": 2.0, "[12OD] 18:00 - 06:00": 2.0, "[4O] 18:00 - 22:00": 2.0, "[8L] 06:00 - 14:00": 2.0, "[8L] 14:00 - 22:00": 2.0, "[8L] 22:00 - 06:00": 2.0, "[12L] 06:00 - 18:00": 2.0, "[12L] 18:00 - 06:00": 2.0, "[8L]": 2.0, "[8P]": 2.0, "[12P]": 2.0, "[PSN]": 2.0}, "[8CN] 22:00 - 06:00": {"[12] 06:00 - 18:00": 2.25, "[12] 18:00 - 06:00": 2.25, "[12O] 06:00 - 18:00": 2.25, "[12O] 18:00 - 06:00": 2.25, "[8CN] 06:00 - 14:00": 2.25, "[8CN] 14:00 - 22:00": 2.25, "[8CN] 22:00 - 06:00": 2.25, "[12CN] 06:00 - 18:00": 2.25, "[12CN] 18:00 - 06:00": 2.25, "[8] 06:00 - 14:00": 2.25, "[8] 14:00 - 22:00": 2.25, "[8] 22:00 - 06:00": 2.25, "[8O] 06:00 - 14:00": 2.25, "[8O] 14:00 - 22:00": 2.25, "[8O] 22:00 - 06:00": 2.25, "[12ON] 06:00 - 18:00": 2.25, "[12OD] 18:00 - 06:00": 2.25, "[4O] 18:00 - 22:00": 2.25, "[8L] 06:00 - 14:00": 3.6, "[8L] 14:00 - 22:00": 3.6, "[8L] 22:00 - 06:00": 3.6, "[12L] 06:00 - 18:00": 3.6, "[12L] 18:00 - 06:00": 3.6, "[8L]": 3.6, "[8P]": 2.25, "[12P]": 2.25, "[PSN]": 2.25}, "[12CN] 06:00 - 18:00": {"[12] 06:00 - 18:00": 2.0, "[12] 18:00 - 06:00": 2.0, "[12O] 06:00 - 18:00": 2.0, "[12O] 18:00 - 06:00": 2.0, "[8CN] 06:00 - 14:00": 2.0, "[8CN] 14:00 - 22:00": 2.0, "[8CN] 22:00 - 06:00": 2.0, "[12CN] 06:00 - 18:00": 2.0, "[12CN] 18:00 - 06:00": 2.0, "[8] 06:00 - 14:00": 2.0, "[8] 14:00 - 22:00": 2.0, "[8] 22:00 - 06:00": 2.0, "[8O] 06:00 - 14:00": 2.0, "[8O] 14:00 - 22:00": 2.0, "[8O] 22:00 - 06:00": 2.0, "[12ON] 06:00 - 18:00": 2.0, "[12OD] 18:00 - 06:00": 2.0, "[4O] 18:00 - 22:00": 2.0, "[8L] 06:00 - 14:00": 2.0, "[8L] 14:00 - 22:00": 2.0, "[8L] 22:00 - 06:00": 2.0, "[12L] 06:00 - 18:00": 2.0, "[12L] 18:00 - 06:00": 2.0, "[8L]": 2.0, "[8P]": 2.0, "[12P]": 2.0, "[PSN]": 2.0}, "[12CN] 18:00 - 06:00": {"[12] 06:00 - 18:00": (13 / 6), "[12] 18:00 - 06:00": (13 / 6), "[12O] 06:00 - 18:00": (13 / 6), "[12O] 18:00 - 06:00": (13 / 6), "[8CN] 06:00 - 14:00": (13 / 6), "[8CN] 14:00 - 22:00": (13 / 6), "[8CN] 22:00 - 06:00": (13 / 6), "[12CN] 06:00 - 18:00": (13 / 6), "[12CN] 18:00 - 06:00": (13 / 6), "[8] 06:00 - 14:00": (13 / 6), "[8] 14:00 - 22:00": (13 / 6), "[8] 22:00 - 06:00": (13 / 6), "[8O] 06:00 - 14:00": (13 / 6), "[8O] 14:00 - 22:00": (13 / 6), "[8O] 22:00 - 06:00": (13 / 6), "[12ON] 06:00 - 18:00": (13 / 6), "[12OD] 18:00 - 06:00": (13 / 6), "[4O] 18:00 - 22:00": (13 / 6), "[8L] 06:00 - 14:00": 3.6, "[8L] 14:00 - 22:00": 3.6, "[8L] 22:00 - 06:00": 3.6, "[12L] 06:00 - 18:00": 3.6, "[12L] 18:00 - 06:00": 3.6, "[8L]": 3.6, "[8P]": (13 / 6), "[12P]": (13 / 6), "[PSN]": (13 / 6)}, "[8] 06:00 - 14:00": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[8] 14:00 - 22:00": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[8] 22:00 - 06:00": {"[12] 06:00 - 18:00": 1.3, "[12] 18:00 - 06:00": 1.3, "[12O] 06:00 - 18:00": 1.3, "[12O] 18:00 - 06:00": 1.3, "[8CN] 06:00 - 14:00": 1.375, "[8CN] 14:00 - 22:00": 1.375, "[8CN] 22:00 - 06:00": 1.375, "[12CN] 06:00 - 18:00": 1.375, "[12CN] 18:00 - 06:00": 1.375, "[8] 06:00 - 14:00": 1.3, "[8] 14:00 - 22:00": 1.3, "[8] 22:00 - 06:00": 1.3, "[8O] 06:00 - 14:00": 1.3, "[8O] 14:00 - 22:00": 1.3, "[8O] 22:00 - 06:00": 1.3, "[12ON] 06:00 - 18:00": 1.3, "[12OD] 18:00 - 06:00": 1.3, "[4O] 18:00 - 22:00": 1.3, "[8L] 06:00 - 14:00": 2.275, "[8L] 14:00 - 22:00": 2.275, "[8L] 22:00 - 06:00": 2.275, "[12L] 06:00 - 18:00": 2.275, "[12L] 18:00 - 06:00": 2.275, "[8L]": 2.275, "[8P]": 1.3, "[12P]": 1.3, "[PSN]": 1.3}, "[8O] 06:00 - 14:00": {"[12] 06:00 - 18:00": 1.5, "[12] 18:00 - 06:00": 1.5, "[12O] 06:00 - 18:00": 1.5, "[12O] 18:00 - 06:00": 1.5, "[8CN] 06:00 - 14:00": 1.5, "[8CN] 14:00 - 22:00": 1.5, "[8CN] 22:00 - 06:00": 1.5, "[12CN] 06:00 - 18:00": 1.5, "[12CN] 18:00 - 06:00": 1.5, "[8] 06:00 - 14:00": 1.5, "[8] 14:00 - 22:00": 1.5, "[8] 22:00 - 06:00": 1.5, "[8O] 06:00 - 14:00": 1.5, "[8O] 14:00 - 22:00": 1.5, "[8O] 22:00 - 06:00": 1.5, "[12ON] 06:00 - 18:00": 1.5, "[12OD] 18:00 - 06:00": 1.5, "[4O] 18:00 - 22:00": 1.5, "[8L] 06:00 - 14:00": 1.5, "[8L] 14:00 - 22:00": 1.5, "[8L] 22:00 - 06:00": 1.5, "[12L] 06:00 - 18:00": 1.5, "[12L] 18:00 - 06:00": 1.5, "[8L]": 1.5, "[8P]": 1.5, "[12P]": 1.5, "[PSN]": 1.5}, "[8O] 14:00 - 22:00": {"[12] 06:00 - 18:00": 1.5, "[12] 18:00 - 06:00": 1.5, "[12O] 06:00 - 18:00": 1.5, "[12O] 18:00 - 06:00": 1.5, "[8CN] 06:00 - 14:00": 1.5, "[8CN] 14:00 - 22:00": 1.5, "[8CN] 22:00 - 06:00": 1.5, "[12CN] 06:00 - 18:00": 1.5, "[12CN] 18:00 - 06:00": 1.5, "[8] 06:00 - 14:00": 1.5, "[8] 14:00 - 22:00": 1.5, "[8] 22:00 - 06:00": 1.5, "[8O] 06:00 - 14:00": 1.5, "[8O] 14:00 - 22:00": 1.5, "[8O] 22:00 - 06:00": 1.5, "[12ON] 06:00 - 18:00": 1.5, "[12OD] 18:00 - 06:00": 1.5, "[4O] 18:00 - 22:00": 1.5, "[8L] 06:00 - 14:00": 1.5, "[8L] 14:00 - 22:00": 1.5, "[8L] 22:00 - 06:00": 1.5, "[12L] 06:00 - 18:00": 1.5, "[12L] 18:00 - 06:00": 1.5, "[8L]": 1.5, "[8P]": 1.5, "[12P]": 1.5, "[PSN]": 1.5}, "[8O] 22:00 - 06:00": {"[12] 06:00 - 18:00": 2.1, "[12] 18:00 - 06:00": 2.1, "[12O] 06:00 - 18:00": 2.1, "[12O] 18:00 - 06:00": 2.1, "[8CN] 06:00 - 14:00": 2.55, "[8CN] 14:00 - 22:00": 2.55, "[8CN] 22:00 - 06:00": 2.55, "[12CN] 06:00 - 18:00": 2.55, "[12CN] 18:00 - 06:00": 2.55, "[8] 06:00 - 14:00": 2.1, "[8] 14:00 - 22:00": 2.1, "[8] 22:00 - 06:00": 2.1, "[8O] 06:00 - 14:00": 2.1, "[8O] 14:00 - 22:00": 2.1, "[8O] 22:00 - 06:00": 2.1, "[12ON] 06:00 - 18:00": 2.1, "[12OD] 18:00 - 06:00": 2.1, "[4O] 18:00 - 22:00": 2.1, "[8L] 06:00 - 14:00": 3.45, "[8L] 14:00 - 22:00": 3.45, "[8L] 22:00 - 06:00": 3.45, "[12L] 06:00 - 18:00": 3.45, "[12L] 18:00 - 06:00": 3.45, "[8L]": 3.45, "[8P]": 2.1, "[12P]": 2.1, "[PSN]": 2.1}, "[12ON] 06:00 - 18:00": {"[12] 06:00 - 18:00": (7 / 6), "[12] 18:00 - 06:00": (7 / 6), "[12O] 06:00 - 18:00": (7 / 6), "[12O] 18:00 - 06:00": (7 / 6), "[8CN] 06:00 - 14:00": (7 / 6), "[8CN] 14:00 - 22:00": (7 / 6), "[8CN] 22:00 - 06:00": (7 / 6), "[12CN] 06:00 - 18:00": (7 / 6), "[12CN] 18:00 - 06:00": (7 / 6), "[8] 06:00 - 14:00": (7 / 6), "[8] 14:00 - 22:00": (7 / 6), "[8] 22:00 - 06:00": (7 / 6), "[8O] 06:00 - 14:00": (7 / 6), "[8O] 14:00 - 22:00": (7 / 6), "[8O] 22:00 - 06:00": (7 / 6), "[12ON] 06:00 - 18:00": (7 / 6), "[12OD] 18:00 - 06:00": (7 / 6), "[4O] 18:00 - 22:00": (7 / 6), "[8L] 06:00 - 14:00": (7 / 6), "[8L] 14:00 - 22:00": (7 / 6), "[8L] 22:00 - 06:00": (7 / 6), "[12L] 06:00 - 18:00": (7 / 6), "[12L] 18:00 - 06:00": (7 / 6), "[8L]": (7 / 6), "[8P]": (7 / 6), "[12P]": (7 / 6), "[PSN]": (7 / 6)}, "[12OD] 18:00 - 06:00": {"[12] 06:00 - 18:00": (41 / 30), "[12] 18:00 - 06:00": (41 / 30), "[12O] 06:00 - 18:00": (41 / 30), "[12O] 18:00 - 06:00": (41 / 30), "[8CN] 06:00 - 14:00": (17 / 12), "[8CN] 14:00 - 22:00": (17 / 12), "[8CN] 22:00 - 06:00": (17 / 12), "[12CN] 06:00 - 18:00": (17 / 12), "[12CN] 18:00 - 06:00": (17 / 12), "[8] 06:00 - 14:00": (41 / 30), "[8] 14:00 - 22:00": (41 / 30), "[8] 22:00 - 06:00": (41 / 30), "[8O] 06:00 - 14:00": (41 / 30), "[8O] 14:00 - 22:00": (41 / 30), "[8O] 22:00 - 06:00": (41 / 30), "[12ON] 06:00 - 18:00": (41 / 30), "[12OD] 18:00 - 06:00": (41 / 30), "[4O] 18:00 - 22:00": (41 / 30), "[8L] 06:00 - 14:00": (121 / 60), "[8L] 14:00 - 22:00": (121 / 60), "[8L] 22:00 - 06:00": (121 / 60), "[12L] 06:00 - 18:00": (121 / 60), "[12L] 18:00 - 06:00": (121 / 60), "[8L]": (121 / 60), "[8P]": (41 / 30), "[12P]": (41 / 30), "[PSN]": (41 / 30)}, "[4O] 18:00 - 22:00": {"[12] 06:00 - 18:00": 1.5, "[12] 18:00 - 06:00": 1.5, "[12O] 06:00 - 18:00": 1.5, "[12O] 18:00 - 06:00": 1.5, "[8CN] 06:00 - 14:00": 1.5, "[8CN] 14:00 - 22:00": 1.5, "[8CN] 22:00 - 06:00": 1.5, "[12CN] 06:00 - 18:00": 1.5, "[12CN] 18:00 - 06:00": 1.5, "[8] 06:00 - 14:00": 1.5, "[8] 14:00 - 22:00": 1.5, "[8] 22:00 - 06:00": 1.5, "[8O] 06:00 - 14:00": 1.5, "[8O] 14:00 - 22:00": 1.5, "[8O] 22:00 - 06:00": 1.5, "[12ON] 06:00 - 18:00": 1.5, "[12OD] 18:00 - 06:00": 1.5, "[4O] 18:00 - 22:00": 1.5, "[8L] 06:00 - 14:00": 1.5, "[8L] 14:00 - 22:00": 1.5, "[8L] 22:00 - 06:00": 1.5, "[12L] 06:00 - 18:00": 1.5, "[12L] 18:00 - 06:00": 1.5, "[8L]": 1.5, "[8P]": 1.5, "[12P]": 1.5, "[PSN]": 1.5}, "[8L] 06:00 - 14:00": {"[12] 06:00 - 18:00": 3.0, "[12] 18:00 - 06:00": 3.0, "[12O] 06:00 - 18:00": 3.0, "[12O] 18:00 - 06:00": 3.0, "[8CN] 06:00 - 14:00": 3.0, "[8CN] 14:00 - 22:00": 3.0, "[8CN] 22:00 - 06:00": 3.0, "[12CN] 06:00 - 18:00": 3.0, "[12CN] 18:00 - 06:00": 3.0, "[8] 06:00 - 14:00": 3.0, "[8] 14:00 - 22:00": 3.0, "[8] 22:00 - 06:00": 3.0, "[8O] 06:00 - 14:00": 3.0, "[8O] 14:00 - 22:00": 3.0, "[8O] 22:00 - 06:00": 3.0, "[12ON] 06:00 - 18:00": 3.0, "[12OD] 18:00 - 06:00": 3.0, "[4O] 18:00 - 22:00": 3.0, "[8L] 06:00 - 14:00": 3.0, "[8L] 14:00 - 22:00": 3.0, "[8L] 22:00 - 06:00": 3.0, "[12L] 06:00 - 18:00": 3.0, "[12L] 18:00 - 06:00": 3.0, "[8L]": 3.0, "[8P]": 3.0, "[12P]": 3.0, "[PSN]": 3.0}, "[8L] 14:00 - 22:00": {"[12] 06:00 - 18:00": 3.0, "[12] 18:00 - 06:00": 3.0, "[12O] 06:00 - 18:00": 3.0, "[12O] 18:00 - 06:00": 3.0, "[8CN] 06:00 - 14:00": 3.0, "[8CN] 14:00 - 22:00": 3.0, "[8CN] 22:00 - 06:00": 3.0, "[12CN] 06:00 - 18:00": 3.0, "[12CN] 18:00 - 06:00": 3.0, "[8] 06:00 - 14:00": 3.0, "[8] 14:00 - 22:00": 3.0, "[8] 22:00 - 06:00": 3.0, "[8O] 06:00 - 14:00": 3.0, "[8O] 14:00 - 22:00": 3.0, "[8O] 22:00 - 06:00": 3.0, "[12ON] 06:00 - 18:00": 3.0, "[12OD] 18:00 - 06:00": 3.0, "[4O] 18:00 - 22:00": 3.0, "[8L] 06:00 - 14:00": 3.0, "[8L] 14:00 - 22:00": 3.0, "[8L] 22:00 - 06:00": 3.0, "[12L] 06:00 - 18:00": 3.0, "[12L] 18:00 - 06:00": 3.0, "[8L]": 3.0, "[8P]": 3.0, "[12P]": 3.0, "[PSN]": 3.0}, "[8L] 22:00 - 06:00": {"[12] 06:00 - 18:00": 2.55, "[12] 18:00 - 06:00": 2.55, "[12O] 06:00 - 18:00": 2.55, "[12O] 18:00 - 06:00": 2.55, "[8CN] 06:00 - 14:00": 3.0, "[8CN] 14:00 - 22:00": 3.0, "[8CN] 22:00 - 06:00": 3.0, "[12CN] 06:00 - 18:00": 3.0, "[12CN] 18:00 - 06:00": 3.0, "[8] 06:00 - 14:00": 2.55, "[8] 14:00 - 22:00": 2.55, "[8] 22:00 - 06:00": 2.55, "[8O] 06:00 - 14:00": 2.55, "[8O] 14:00 - 22:00": 2.55, "[8O] 22:00 - 06:00": 2.55, "[12ON] 06:00 - 18:00": 2.55, "[12OD] 18:00 - 06:00": 2.55, "[4O] 18:00 - 22:00": 2.55, "[8L] 06:00 - 14:00": 3.9, "[8L] 14:00 - 22:00": 3.9, "[8L] 22:00 - 06:00": 3.9, "[12L] 06:00 - 18:00": 3.9, "[12L] 18:00 - 06:00": 3.9, "[8L]": 3.9, "[8P]": 2.55, "[12P]": 2.55, "[PSN]": 2.55}, "[12L] 06:00 - 18:00": {"[12] 06:00 - 18:00": 3.0, "[12] 18:00 - 06:00": 3.0, "[12O] 06:00 - 18:00": 3.0, "[12O] 18:00 - 06:00": 3.0, "[8CN] 06:00 - 14:00": 3.0, "[8CN] 14:00 - 22:00": 3.0, "[8CN] 22:00 - 06:00": 3.0, "[12CN] 06:00 - 18:00": 3.0, "[12CN] 18:00 - 06:00": 3.0, "[8] 06:00 - 14:00": 3.0, "[8] 14:00 - 22:00": 3.0, "[8] 22:00 - 06:00": 3.0, "[8O] 06:00 - 14:00": 3.0, "[8O] 14:00 - 22:00": 3.0, "[8O] 22:00 - 06:00": 3.0, "[12ON] 06:00 - 18:00": 3.0, "[12OD] 18:00 - 06:00": 3.0, "[4O] 18:00 - 22:00": 3.0, "[8L] 06:00 - 14:00": 3.0, "[8L] 14:00 - 22:00": 3.0, "[8L] 22:00 - 06:00": 3.0, "[12L] 06:00 - 18:00": 3.0, "[12L] 18:00 - 06:00": 3.0, "[8L]": 3.0, "[8P]": 3.0, "[12P]": 3.0, "[PSN]": 3.0}, "[12L] 18:00 - 06:00": {"[12] 06:00 - 18:00": 2.7, "[12] 18:00 - 06:00": 2.7, "[12O] 06:00 - 18:00": 2.7, "[12O] 18:00 - 06:00": 2.7, "[8CN] 06:00 - 14:00": 3.0, "[8CN] 14:00 - 22:00": 3.0, "[8CN] 22:00 - 06:00": 3.0, "[12CN] 06:00 - 18:00": 3.0, "[12CN] 18:00 - 06:00": 3.0, "[8] 06:00 - 14:00": 2.7, "[8] 14:00 - 22:00": 2.7, "[8] 22:00 - 06:00": 2.7, "[8O] 06:00 - 14:00": 2.7, "[8O] 14:00 - 22:00": 2.7, "[8O] 22:00 - 06:00": 2.7, "[12ON] 06:00 - 18:00": 2.7, "[12OD] 18:00 - 06:00": 2.7, "[4O] 18:00 - 22:00": 2.7, "[8L] 06:00 - 14:00": 3.6, "[8L] 14:00 - 22:00": 3.6, "[8L] 22:00 - 06:00": 3.6, "[12L] 06:00 - 18:00": 3.6, "[12L] 18:00 - 06:00": 3.6, "[8L]": 3.6, "[8P]": 2.7, "[12P]": 2.7, "[PSN]": 2.7}, "[8L]": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[8P]": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}, "[12P]": {"[12] 06:00 - 18:00": 1.0, "[12] 18:00 - 06:00": 1.0, "[12O] 06:00 - 18:00": 1.0, "[12O] 18:00 - 06:00": 1.0, "[8CN] 06:00 - 14:00": 1.0, "[8CN] 14:00 - 22:00": 1.0, "[8CN] 22:00 - 06:00": 1.0, "[12CN] 06:00 - 18:00": 1.0, "[12CN] 18:00 - 06:00": 1.0, "[8] 06:00 - 14:00": 1.0, "[8] 14:00 - 22:00": 1.0, "[8] 22:00 - 06:00": 1.0, "[8O] 06:00 - 14:00": 1.0, "[8O] 14:00 - 22:00": 1.0, "[8O] 22:00 - 06:00": 1.0, "[12ON] 06:00 - 18:00": 1.0, "[12OD] 18:00 - 06:00": 1.0, "[4O] 18:00 - 22:00": 1.0, "[8L] 06:00 - 14:00": 1.0, "[8L] 14:00 - 22:00": 1.0, "[8L] 22:00 - 06:00": 1.0, "[12L] 06:00 - 18:00": 1.0, "[12L] 18:00 - 06:00": 1.0, "[8L]": 1.0, "[8P]": 1.0, "[12P]": 1.0, "[PSN]": 1.0}};
+const DEFAULT_BASE_COEFFS = {
+  T_day: 1.0,
+  T_night: 1.3,
+  O_day: 1.5,
+  O_night: 2.1,
+  CN_day: 2.0,
+  CN_night: 2.7,
+  L_day: 3.0,
+  L_night: 3.9
+};
 
+const BASE_COEFF_STORAGE_KEY = 'payroll_offline_base_coeffs_v1';
+const COEFF_PANEL_OPEN_KEY = 'payroll_offline_coeff_panel_open_v1';
+
+let baseCoeffs = Object.assign({}, DEFAULT_BASE_COEFFS);
+let SHIFTS = [];
+let MATRIX = {};
 const SHIFT_MAP = {};
-SHIFTS.forEach(s => SHIFT_MAP[s.code] = s);
 
-// Quy tắc phân loại giờ công:
-// - Công làm việc bình thường: [8L], [12] (cụ thể: [8L] và [12] 06:00 - 18:00, [12] 18:00 - 06:00, cũng như các ca thường [8] nếu có)
-// - Giờ OT: [8L] 06:00 - 14:00, [8L] 14:00 - 22:00, [8L] 22:00 - 06:00, [12] 06:00 - 18:00 (khi có khung OT / ca OT tương ứng), [12] 18:00 - 06:00...
+function parseShiftTimeAndHours(code, fallbackHours = 8) {
+  const m = String(code || '').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+  if (!m) {
+    return { startHour: null, endHour: null, hours: fallbackHours };
+  }
+  const sH = parseInt(m[1], 10) + parseInt(m[2], 10) / 60;
+  let eH = parseInt(m[3], 10) + parseInt(m[4], 10) / 60;
+  if (eH <= sH) eH += 24;
+  return { startHour: sH, endHour: eH, hours: eH - sH };
+}
+
+function isCompHolidayShiftCode(code) {
+  return Boolean(code && /(?:^|[^A-Z0-9])(12NBL|NBL)(?:$|[^A-Z0-9])/i.test(String(code)));
+}
+
+function buildShiftsAndMatrix(cfg) {
+  const tDay = Number.isFinite(cfg.T_day) ? cfg.T_day : DEFAULT_BASE_COEFFS.T_day;
+  const tNight = Number.isFinite(cfg.T_night) ? cfg.T_night : DEFAULT_BASE_COEFFS.T_night;
+  const oDay = Number.isFinite(cfg.O_day) ? cfg.O_day : DEFAULT_BASE_COEFFS.O_day;
+  const oNight = Number.isFinite(cfg.O_night) ? cfg.O_night : DEFAULT_BASE_COEFFS.O_night;
+  const cnDay = Number.isFinite(cfg.CN_day) ? cfg.CN_day : DEFAULT_BASE_COEFFS.CN_day;
+  const cnNight = Number.isFinite(cfg.CN_night) ? cfg.CN_night : DEFAULT_BASE_COEFFS.CN_night;
+  const lDay = Number.isFinite(cfg.L_day) ? cfg.L_day : DEFAULT_BASE_COEFFS.L_day;
+  const lNight = Number.isFinite(cfg.L_night) ? cfg.L_night : DEFAULT_BASE_COEFFS.L_night;
+
+  const shifts = [
+    {"code": "[8] 06:00 - 14:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": tDay, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[8] 14:00 - 22:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": tDay, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[8] 22:00 - 06:00", "desc": "Công làm việc ngày thường", "hours": 8, "coeff_base": tNight, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[12] 06:00 - 18:00", "desc": "Công làm việc ngày thường", "hours": 12, "coeff_base": tDay, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[12] 18:00 - 06:00", "desc": "Công làm việc ngày thường", "hours": 12, "coeff_base": (4 * tDay + 8 * tNight) / 12, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[12OD] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 12, "coeff_base": (4 * oDay + 8 * tNight) / 12, "day_type": "O", "ot_day": 4.0, "ot_night": 0.0},
+    {"code": "[12ON] 06:00 - 18:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 12, "coeff_base": (8 * tDay + 4 * oDay) / 12, "day_type": "O", "ot_day": 4.0, "ot_night": 0.0},
+    {"code": "[12O] 06:00 - 18:00", "desc": "OT ngày : 12.00 - OT đêm : 0.00", "hours": 12, "coeff_base": oDay, "day_type": "O", "ot_day": 12.0, "ot_night": 0.0},
+    {"code": "[12O] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 8.00", "hours": 12, "coeff_base": (4 * oDay + 8 * oNight) / 12, "day_type": "O", "ot_day": 4.0, "ot_night": 8.0},
+    {"code": "[4O] 18:00 - 22:00", "desc": "OT ngày : 0.00 - OT đêm : 0.00", "hours": 4, "coeff_base": oDay, "day_type": "O", "ot_day": 4.0, "ot_night": 0.0},
+    {"code": "[8O] 06:00 - 14:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": oDay, "day_type": "O", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8O] 14:00 - 22:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": oDay, "day_type": "O", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8O] 22:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 8, "coeff_base": oNight, "day_type": "O", "ot_day": 0.0, "ot_night": 8.0},
+    {"code": "[12CN] 06:00 - 18:00", "desc": "OT ngày : 12.00 - OT đêm : 0.00", "hours": 12, "coeff_base": cnDay, "day_type": "CN", "ot_day": 12.0, "ot_night": 0.0},
+    {"code": "[12CN] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 8.00", "hours": 12, "coeff_base": (4 * cnDay + 2 * cnNight + 6 * oNight) / 12, "day_type": "CN", "ot_day": 4.0, "ot_night": 8.0},
+    {"code": "[8CN] 06:00 - 14:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": cnDay, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8CN] 14:00 - 22:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": cnDay, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8CN] 22:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 8, "coeff_base": (2 * cnNight + 6 * oNight) / 8, "day_type": "CN", "ot_day": 0.0, "ot_night": 8.0},
+    {"code": "[8L]", "desc": "[8L]", "hours": 8, "coeff_base": 1.0, "day_type": "L", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[8L] 06:00 - 14:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 8, "coeff_base": lDay, "day_type": "L", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8L] 14:00 - 22:00", "desc": "OT ngày : 4.00 - OT đêm : 0.00", "hours": 8, "coeff_base": lDay, "day_type": "L", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8L] 22:00 - 06:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": (2 * lNight + 6 * oNight) / 8, "day_type": "L", "ot_day": 0.0, "ot_night": 8.0},
+    {"code": "[12L] 06:00 - 18:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 12, "coeff_base": lDay, "day_type": "L", "ot_day": 12.0, "ot_night": 0.0},
+    {"code": "[12L] 18:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 12, "coeff_base": (4 * lDay + 2 * lNight + 6 * oNight) / 12, "day_type": "L", "ot_day": 4.0, "ot_night": 8.0},
+    {"code": "[12P]", "desc": "[12P]", "hours": 12, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[8P]", "desc": "[8P]", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[PSN]", "desc": "Nghỉ phép sinh nhật", "hours": 8, "coeff_base": 1.0, "day_type": "T", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[NBL]", "desc": "[NBL]", "hours": 8, "coeff_base": 1.0, "day_type": "CN", "ot_day": 0.0, "ot_night": 0.0},
+    {"code": "[8NBL] 06:00 - 14:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": cnDay, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8NBL] 14:00 - 22:00", "desc": "OT ngày : 8.00 - OT đêm : 0.00", "hours": 8, "coeff_base": cnDay, "day_type": "CN", "ot_day": 8.0, "ot_night": 0.0},
+    {"code": "[8NBL] 22:00 - 06:00", "desc": "OT ngày : 0.00 - OT đêm : 8.00", "hours": 8, "coeff_base": (2 * cnNight + 6 * oNight) / 8, "day_type": "CN", "ot_day": 0.0, "ot_night": 8.0},
+    {"code": "[12NBL] 06:00 - 18:00", "desc": "OT ngày : 12.00 - OT đêm : 0.00", "hours": 12, "coeff_base": cnDay, "day_type": "CN", "ot_day": 12.0, "ot_night": 0.0},
+    {"code": "[12NBL] 18:00 - 06:00", "desc": "OT ngày : 4.00 - OT đêm : 8.00", "hours": 12, "coeff_base": (4 * cnDay + 2 * cnNight + 6 * oNight) / 12, "day_type": "CN", "ot_day": 4.0, "ot_night": 8.0}
+  ];
+
+  const sMap = {};
+  shifts.forEach(s => { sMap[s.code] = s; });
+
+  const matrix = {};
+  for (const sCur of shifts) {
+    const curCode = sCur.code;
+    matrix[curCode] = {};
+    for (const sNxt of shifts) {
+      const nxtCode = sNxt.code;
+      const nxtType = sNxt.day_type;
+      let coeff = sCur.coeff_base;
+
+      if (curCode === "[12] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * tDay + 8 * tNight + 6 * (lNight - tNight)) / 12;
+        } else if (nxtType === "CN") {
+          coeff = (4 * tDay + 2 * tNight + 6 * 1.4) / 12;
+        } else {
+          coeff = (4 * tDay + 8 * tNight) / 12;
+        }
+      } else if (curCode === "[8] 22:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (8 * tNight + 6 * (lNight - tNight)) / 8;
+        } else if (nxtType === "CN") {
+          coeff = (2 * tNight + 6 * 1.4) / 8;
+        } else {
+          coeff = tNight;
+        }
+      } else if (curCode === "[12O] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * oDay + 2 * oNight + 6 * lNight) / 12;
+        } else if (nxtType === "CN") {
+          coeff = (4 * oDay + 2 * oNight + 6 * 2.7) / 12;
+        } else {
+          coeff = (4 * oDay + 8 * oNight) / 12;
+        }
+      } else if (curCode === "[8O] 22:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (2 * oNight + 6 * lNight) / 8;
+        } else if (nxtType === "CN") {
+          coeff = (2 * oNight + 6 * 2.7) / 8;
+        } else {
+          coeff = oNight;
+        }
+      } else if (curCode === "[12OD] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * oDay + 2 * tNight + 6 * lNight) / 12;
+        } else if (nxtType === "CN") {
+          coeff = (4 * oDay + 2 * tNight + 6 * 2.7) / 12;
+        } else {
+          coeff = (4 * oDay + 8 * tNight) / 12;
+        }
+      } else if (curCode === "[12CN] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * cnDay + 2 * cnNight + 6 * lNight) / 12;
+        } else {
+          coeff = (4 * cnDay + 2 * cnNight + 6 * oNight) / 12;
+        }
+      } else if (curCode === "[8CN] 22:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (2 * cnNight + 6 * lNight) / 8;
+        } else {
+          coeff = (2 * cnNight + 6 * oNight) / 8;
+        }
+      } else if (curCode === "[NBL] 18:00 - 06:00" || curCode === "[12NBL] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * cnDay + 2 * cnNight + 6 * lNight) / 12;
+        } else {
+          coeff = (4 * cnDay + 2 * cnNight + 6 * oNight) / 12;
+        }
+      } else if (curCode === "[8NBL] 22:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (2 * cnNight + 6 * lNight) / 8;
+        } else {
+          coeff = (2 * cnNight + 6 * oNight) / 8;
+        }
+      } else if (curCode === "[12L] 18:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = (4 * lDay + 8 * lNight) / 12;
+        } else if (nxtType === "CN") {
+          coeff = (4 * lDay + 2 * lNight + 6 * cnNight) / 12;
+        } else {
+          coeff = (4 * lDay + 2 * lNight + 6 * oNight) / 12;
+        }
+      } else if (curCode === "[8L] 22:00 - 06:00") {
+        if (nxtType === "L") {
+          coeff = lNight;
+        } else if (nxtType === "CN") {
+          coeff = (2 * lNight + 6 * cnNight) / 8;
+        } else {
+          coeff = (2 * lNight + 6 * oNight) / 8;
+        }
+      }
+
+      matrix[curCode][nxtCode] = coeff;
+    }
+  }
+
+  return { shifts, matrix };
+}
+
+function resolveShiftEntry(code, fallbackHours = 8) {
+  if (!code) return null;
+  if (SHIFT_MAP[code]) return SHIFT_MAP[code];
+
+  const trimmed = String(code).trim();
+  const timeInfo = parseShiftTimeAndHours(trimmed, fallbackHours);
+  const isNight = timeInfo.endHour !== null && timeInfo.endHour > 24;
+  const isComp = isCompHolidayShiftCode(trimmed);
+
+  return {
+    code: trimmed,
+    desc: isComp ? (timeInfo.startHour === null ? '[NBL]' : trimmed) : trimmed,
+    hours: timeInfo.hours,
+    coeff_base: isNight ? (baseCoeffs.T_night || 1.3) : (baseCoeffs.T_day || 1.0),
+    day_type: isComp ? 'CN' : 'T',
+    ot_day: 0,
+    ot_night: 0,
+    _dynamic: true
+  };
+}
+
+function refreshShiftTables() {
+  const built = buildShiftsAndMatrix(baseCoeffs);
+  SHIFTS = built.shifts;
+  MATRIX = built.matrix;
+  Object.keys(SHIFT_MAP).forEach(k => delete SHIFT_MAP[k]);
+  SHIFTS.forEach(s => { SHIFT_MAP[s.code] = s; });
+}
+
+function formatCoeffVal(v) {
+  const r = Math.round((Number(v) + Number.EPSILON) * 1000) / 1000;
+  return String(r);
+}
+
+function renderCurrentCoeffTable() {
+  const tbl = document.getElementById('currentCoeffTable');
+  if (!tbl) return;
+  const rows = [
+    ['[8] 06:00 - 14:00', 8, MATRIX['[8] 06:00 - 14:00']['[8] 06:00 - 14:00'], '—', '—'],
+    ['[8] 14:00 - 22:00', 8, MATRIX['[8] 14:00 - 22:00']['[8] 14:00 - 22:00'], '—', '—'],
+    ['[8] 22:00 - 06:00', 8, MATRIX['[8] 22:00 - 06:00']['[8] 06:00 - 14:00'], MATRIX['[8] 22:00 - 06:00']['[8CN] 06:00 - 14:00'], MATRIX['[8] 22:00 - 06:00']['[8L] 06:00 - 14:00']],
+    ['[12] 06:00 - 18:00', 12, MATRIX['[12] 06:00 - 18:00']['[12] 06:00 - 18:00'], '—', '—'],
+    ['[12] 18:00 - 06:00', 12, MATRIX['[12] 18:00 - 06:00']['[12] 06:00 - 18:00'], MATRIX['[12] 18:00 - 06:00']['[12CN] 06:00 - 18:00'], MATRIX['[12] 18:00 - 06:00']['[12L] 06:00 - 18:00']],
+    ['[12OD] 18:00 - 06:00', 12, MATRIX['[12OD] 18:00 - 06:00']['[12] 06:00 - 18:00'], MATRIX['[12OD] 18:00 - 06:00']['[12CN] 06:00 - 18:00'], MATRIX['[12OD] 18:00 - 06:00']['[12L] 06:00 - 18:00']],
+    ['[12ON] 06:00 - 18:00', 12, MATRIX['[12ON] 06:00 - 18:00']['[12ON] 06:00 - 18:00'], '—', '—'],
+    ['[12O] 06:00 - 18:00', 12, MATRIX['[12O] 06:00 - 18:00']['[12O] 06:00 - 18:00'], '—', '—'],
+    ['[12O] 18:00 - 06:00', 12, MATRIX['[12O] 18:00 - 06:00']['[12] 06:00 - 18:00'], MATRIX['[12O] 18:00 - 06:00']['[12CN] 06:00 - 18:00'], MATRIX['[12O] 18:00 - 06:00']['[12L] 06:00 - 18:00']],
+    ['[8O] 06:00 / 14:00', 8, MATRIX['[8O] 06:00 - 14:00']['[8O] 06:00 - 14:00'], '—', '—'],
+    ['[8O] 22:00 - 06:00', 8, MATRIX['[8O] 22:00 - 06:00']['[8] 06:00 - 14:00'], MATRIX['[8O] 22:00 - 06:00']['[8CN] 06:00 - 14:00'], MATRIX['[8O] 22:00 - 06:00']['[8L] 06:00 - 14:00']],
+    ['[12CN] 06:00 - 18:00', 12, '—', MATRIX['[12CN] 06:00 - 18:00']['[12CN] 06:00 - 18:00'], '—'],
+    ['[12CN] 18:00 - 06:00', 12, MATRIX['[12CN] 18:00 - 06:00']['[12] 06:00 - 18:00'], '—', MATRIX['[12CN] 18:00 - 06:00']['[12L] 06:00 - 18:00']],
+    ['[8CN] 06:00 / 14:00', 8, '—', MATRIX['[8CN] 06:00 - 14:00']['[8CN] 06:00 - 14:00'], '—'],
+    ['[8CN] 22:00 - 06:00', 8, MATRIX['[8CN] 22:00 - 06:00']['[8] 06:00 - 14:00'], '—', MATRIX['[8CN] 22:00 - 06:00']['[8L] 06:00 - 14:00']],
+    ['[12L] 06:00 - 18:00', 12, '—', '—', MATRIX['[12L] 06:00 - 18:00']['[12L] 06:00 - 18:00']],
+    ['[12L] 18:00 - 06:00', 12, MATRIX['[12L] 18:00 - 06:00']['[12] 06:00 - 18:00'], MATRIX['[12L] 18:00 - 06:00']['[12CN] 06:00 - 18:00'], MATRIX['[12L] 18:00 - 06:00']['[12L] 06:00 - 18:00']],
+    ['[8L] 06:00 / 14:00', 8, '—', '—', MATRIX['[8L] 06:00 - 14:00']['[8L] 06:00 - 14:00']],
+    ['[8L] 22:00 - 06:00', 8, MATRIX['[8L] 22:00 - 06:00']['[8] 06:00 - 14:00'], MATRIX['[8L] 22:00 - 06:00']['[8CN] 06:00 - 14:00'], MATRIX['[8L] 22:00 - 06:00']['[8L] 06:00 - 14:00']],
+    ['[12NBL] 06:00 - 18:00', 12, '—', MATRIX['[12NBL] 06:00 - 18:00']['[12NBL] 06:00 - 18:00'], '—'],
+    ['[12NBL] 18:00 - 06:00', 12, MATRIX['[12NBL] 18:00 - 06:00']['[12] 06:00 - 18:00'], '—', MATRIX['[12NBL] 18:00 - 06:00']['[12L] 06:00 - 18:00']]
+  ];
+
+  tbl.innerHTML = `
+    <thead>
+      <tr>
+        <th>Ca</th>
+        <th>Giờ</th>
+        <th>Vắt T</th>
+        <th>Vắt CN</th>
+        <th>Vắt L</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map(([code, hrs, vT, vCN, vL]) => `
+        <tr>
+          <td>${code}</td>
+          <td>${hrs}h</td>
+          <td class="num">${typeof vT === 'number' ? formatCoeffVal(vT) : vT}</td>
+          <td class="num">${typeof vCN === 'number' ? formatCoeffVal(vCN) : vCN}</td>
+          <td class="num">${typeof vL === 'number' ? formatCoeffVal(vL) : vL}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  `;
+}
+
+function syncCoeffInputsUI() {
+  const keys = Object.keys(DEFAULT_BASE_COEFFS);
+  keys.forEach(k => {
+    const el = document.getElementById(`cfg_${k}`);
+    if (el) el.value = baseCoeffs[k];
+  });
+  renderCurrentCoeffTable();
+}
+
+function saveBaseCoeffs() {
+  try {
+    localStorage.setItem(BASE_COEFF_STORAGE_KEY, JSON.stringify(baseCoeffs));
+  } catch (e) {}
+}
+
+function loadBaseCoeffs() {
+  try {
+    const raw = localStorage.getItem(BASE_COEFF_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      baseCoeffs = Object.assign({}, DEFAULT_BASE_COEFFS);
+      Object.keys(DEFAULT_BASE_COEFFS).forEach(k => {
+        const num = parseFloat(parsed[k]);
+        if (Number.isFinite(num) && num >= 0) {
+          baseCoeffs[k] = num;
+        }
+      });
+    }
+  } catch (e) {
+    baseCoeffs = Object.assign({}, DEFAULT_BASE_COEFFS);
+  }
+  refreshShiftTables();
+  syncCoeffInputsUI();
+}
+
+function onBaseCoeffInput() {
+  Object.keys(DEFAULT_BASE_COEFFS).forEach(k => {
+    const el = document.getElementById(`cfg_${k}`);
+    const val = el ? parseFloat(el.value) : NaN;
+    baseCoeffs[k] = (Number.isFinite(val) && val >= 0) ? val : DEFAULT_BASE_COEFFS[k];
+  });
+  saveBaseCoeffs();
+  refreshShiftTables();
+  renderCurrentCoeffTable();
+  renderAll();
+}
+
+function resetBaseCoeffsDefault() {
+  baseCoeffs = Object.assign({}, DEFAULT_BASE_COEFFS);
+  saveBaseCoeffs();
+  refreshShiftTables();
+  syncCoeffInputsUI();
+  renderAll();
+  showToast('Đã khôi phục hệ số cơ bản mặc định!');
+}
+
+function toggleCoeffConfigPanel(forceState) {
+  const panel = document.getElementById('coeffConfigPanel');
+  const btn = document.getElementById('btnToggleCoeffConfig');
+  if (!panel) return;
+  const nextOpen = (typeof forceState === 'boolean') ? forceState : !panel.classList.contains('open');
+  panel.classList.toggle('open', nextOpen);
+  if (btn) {
+    btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+  }
+  if (nextOpen) {
+    renderCurrentCoeffTable();
+  }
+  try {
+    localStorage.setItem(COEFF_PANEL_OPEN_KEY, nextOpen ? '1' : '0');
+  } catch (e) {}
+}
+
+function loadCoeffPanelState() {
+  try {
+    const saved = localStorage.getItem(COEFF_PANEL_OPEN_KEY);
+    if (saved === '1') {
+      toggleCoeffConfigPanel(true);
+    }
+  } catch (e) {}
+}
+
 const NORMAL_WORK_CODES = new Set([
   '[8L]',
   '[PSN]',
@@ -849,20 +1378,16 @@ function is12ONOr12OD(code) {
 function getShiftNormalWorkHours(code, shiftObj) {
   if (!code || !shiftObj) return 0;
   if (is12ONOr12OD(code)) return 8;
-  if (code === '[8L]' || code === '[12]') return shiftObj.hours || 0;
+  if (code === '[8L]' || code === '[NBL]' || code === '[12]') return shiftObj.hours || 0;
   if (code.includes('[8P]') || code.includes('[12P]')) return 0;
   if (shiftObj.day_type === 'O' || shiftObj.day_type === 'CN') return 0;
-  if (shiftObj.day_type === 'L') {
-    return code === '[8L]' ? (shiftObj.hours || 0) : 0;
+  if (shiftObj.day_type === 'L' || isCompHolidayShiftCode(code)) {
+    return (code === '[8L]' || code === '[NBL]') ? (shiftObj.hours || 0) : 0;
   }
   if (NORMAL_WORK_CODES.has(code) || shiftObj.day_type === 'T') {
     return shiftObj.hours || 0;
   }
   return 0;
-}
-
-function isNormalWorkShift(code, shiftObj) {
-  return getShiftNormalWorkHours(code, shiftObj) > 0;
 }
 
 function getShiftOTHours(code, shiftObj) {
@@ -879,9 +1404,9 @@ function getShiftOTHours(code, shiftObj) {
 const VN_MONTHS_SHORT = ['Thg 1', 'Thg 2', 'Thg 3', 'Thg 4', 'Thg 5', 'Thg 6', 'Thg 7', 'Thg 8', 'Thg 9', 'Thg 10', 'Thg 11', 'Thg 12'];
 let pickerYear = 2026;
 
-let currentViewMode = 'Tiền'; // 'Tiền' or 'Giờ công'
+let currentViewMode = 'Tiền';
 let state = {
-  shiftsByDate: {}, // 'YYYY-MM-DD': shiftCode
+  shiftsByDate: {},
   lastAutoFillDates: [],
   baseSalary: 0,
   bhxhBase: 5700000,
@@ -984,7 +1509,6 @@ function formatExact(n) {
   if (n === null || n === undefined || isNaN(n)) return '0';
   const num = Number(n);
   if (!Number.isFinite(num)) return '0';
-  // Chỉ làm tròn gọn khi hiển thị (tối đa 2 chữ số thập phân, bỏ số 0 thừa), giữ nguyên giá trị gốc khi tính toán
   const roundedDisplay = Math.round((num + Number.EPSILON) * 100) / 100;
   const parts = String(roundedDisplay).split('.');
   const intPart = Number(parts[0]).toLocaleString('en-US');
@@ -999,7 +1523,6 @@ function formatNum(n) {
   if (n === null || n === undefined || isNaN(n)) return '0';
   const num = Number(n);
   if (!Number.isFinite(num)) return '0';
-  // Phần tiền hiển thị không có số thập phân (chỉ làm tròn khi hiển thị, không đổi logic tính toán)
   const roundedInt = Math.round(num + Number.EPSILON);
   return Number(roundedInt).toLocaleString('en-US');
 }
@@ -1070,7 +1593,10 @@ function loadState() {
       allowPhone: 14000
     };
   }
-  document.getElementById('inpBaseSalary').value = state.baseSalary ? formatNum(state.baseSalary) : '';
+  const formattedBase = state.baseSalary ? formatNum(state.baseSalary) : '';
+  document.getElementById('inpBaseSalary').value = formattedBase;
+  const topBaseEl = document.getElementById('inpBaseSalaryTop');
+  if (topBaseEl) topBaseEl.value = formattedBase;
   document.getElementById('inpBHXH').value = formatNum(state.bhxhBase);
   document.getElementById('inpAllowTravel').value = formatNum(state.allowTravel);
   document.getElementById('inpAllowAttend').value = formatNum(state.allowAttend);
@@ -1109,6 +1635,24 @@ function onHolidayManualInput(el) {
   renderAll();
 }
 
+function onBaseSalarySync(el) {
+  const val = parseNum(el.value);
+  const formatted = el.value.trim() !== '' ? formatNum(val) : '';
+  el.value = formatted;
+  const botEl = document.getElementById('inpBaseSalary');
+  const topEl = document.getElementById('inpBaseSalaryTop');
+  if (botEl && botEl !== el) botEl.value = formatted;
+  if (topEl && topEl !== el) topEl.value = formatted;
+  state.baseSalary = val;
+  state.bhxhBase = parseNum(document.getElementById('inpBHXH').value);
+  state.allowTravel = parseNum(document.getElementById('inpAllowTravel').value);
+  state.allowAttend = parseNum(document.getElementById('inpAllowAttend').value);
+  state.allowHoliday = parseNum(document.getElementById('inpAllowHoliday').value);
+  state.allowPhone = parseNum(document.getElementById('inpAllowPhone').value);
+  saveState();
+  renderAll();
+}
+
 function onMoneyInput(el) {
   const val = parseNum(el.value);
   if (el.value.trim() !== '') {
@@ -1128,22 +1672,17 @@ function getCycleDates() {
   const ym = getSelectedYM();
   const [yStr, mStr] = ym.split('-');
   const year = parseInt(yStr, 10);
-  const month = parseInt(mStr, 10); // 1-12
+  const month = parseInt(mStr, 10);
   
-  // Start: 26th of previous month
   const startDate = new Date(year, month - 2, 26);
-  // End: 25th of selected month
   const endDate = new Date(year, month - 1, 25);
   
-  // Grid start: Sunday on or before startDate (26th of previous month)
   const gridStart = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
   gridStart.setDate(gridStart.getDate() - gridStart.getDay());
 
-  // Grid end: Saturday on or after endDate (25th of selected month)
   const gridEnd = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
   gridEnd.setDate(gridEnd.getDate() + (6 - gridEnd.getDay()));
 
-  // Always render 6 full weeks (42 cells = 6 rows x 7 columns)
   const totalGridDays = 42;
   const gridDates = [];
   for (let i = 0; i < totalGridDays; i++) {
@@ -1162,7 +1701,6 @@ function renderAll() {
     `Kì công: ${startDate.toLocaleDateString('vi-VN')} – ${endDate.toLocaleDateString('vi-VN')}`;
   document.getElementById('lblStdMonth').textContent = `Tổng giờ công chuẩn tháng ${month}`;
 
-  // 1. Standard Hours (NETWORKDAYS.INTL excluding Sunday * 8)
   let workDays = 0;
   let cur = new Date(startDate);
   while (cur <= endDate) {
@@ -1176,15 +1714,15 @@ function renderAll() {
   const hourlyRate = stdHours > 0 ? (state.baseSalary / stdHours) : 0;
   document.getElementById('hourlyRateBadge').textContent = `${formatNum(hourlyRate)} đ/h`;
 
-  // 2. Scan active shifts in cycle for summary metrics
   let count8P = 0, count12P = 0, countPSN = 0;
   let count12Day = 0, count12Night = 0, count8Night = 0, count12ODNight = 0, count12ONight = 0, countExtraMealShifts = 0;
   let normalWorkHours = 0;
   let totalOTHours = 0;
   let sumNonTConvertedHours = 0;
+  let compHolidayShifts = 0;
+  let compHolidayHours = 0;
   let stateMutated = false;
 
-  // Build calendar HTML
   const dayNames = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   let html = dayNames.map(n => `<div class="cal-header">${n}</div>`).join('');
 
@@ -1195,27 +1733,32 @@ function renderAll() {
     const isSun = (d.getDay() === 0);
     const isToday = (iso === todayStr);
 
-    // Options HTML: Sunday only shows [8CN] and [12CN] shifts; non-Sunday hides CN shifts
+    const SUNDAY_EXTRA_L_CODES = new Set([
+      '[8L]',
+      '[8L] 06:00 - 14:00',
+      '[8L] 14:00 - 22:00',
+      '[8L] 22:00 - 06:00',
+      '[12L] 06:00 - 18:00',
+      '[12L] 18:00 - 06:00'
+    ]);
     const availableShifts = isSun
-      ? SHIFTS.filter(s => s.code.includes('[8CN]') || s.code.includes('[12CN]'))
-      : SHIFTS.filter(s => s.day_type !== 'CN' && !s.code.includes('[8CN]') && !s.code.includes('[12CN]'));
+      ? SHIFTS.filter(s => s.code.includes('[8CN]') || s.code.includes('[12CN]') || SUNDAY_EXTRA_L_CODES.has(s.code))
+      : SHIFTS.filter(s => (s.day_type !== 'CN' || isCompHolidayShiftCode(s.code)) && !s.code.includes('[8CN]') && !s.code.includes('[12CN]'));
 
     let selectedCode = inCycle ? (state.shiftsByDate[iso] || '') : '';
-    if (inCycle && selectedCode && !availableShifts.some(s => s.code === selectedCode)) {
+    if (inCycle && selectedCode && SHIFT_MAP[selectedCode] && !availableShifts.some(s => s.code === selectedCode)) {
       delete state.shiftsByDate[iso];
       selectedCode = '';
       stateMutated = true;
     }
-    const shiftObj = SHIFT_MAP[selectedCode];
+    const shiftObj = inCycle ? resolveShiftEntry(selectedCode) : null;
 
-    // Next day's shift code (seamless across Saturday -> Sunday!)
     const nextD = new Date(d);
     nextD.setDate(d.getDate() + 1);
     const nextIso = toISODate(nextD);
     const nextInCycle = (nextD >= startDate && nextD <= endDate);
     const nextCode = nextInCycle ? (state.shiftsByDate[nextIso] || '') : '';
 
-    // Calculate cell converted hours & cell display value
     let cellConvertedHours = 0;
     let cellMoney = 0;
     if (inCycle && shiftObj) {
@@ -1226,7 +1769,11 @@ function renderAll() {
       cellConvertedHours = shiftObj.hours * matrixCoeff;
       cellMoney = cellConvertedHours * hourlyRate;
 
-      // Accumulate counters
+      if (isCompHolidayShiftCode(selectedCode)) {
+        compHolidayShifts++;
+        compHolidayHours += shiftObj.hours || 0;
+      }
+
       if (selectedCode === '[PSN]') countPSN++;
       if (selectedCode.includes('[8P]')) count8P++;
       if (selectedCode.includes('[12P]')) count12P++;
@@ -1248,29 +1795,38 @@ function renderAll() {
       normalWorkHours += getShiftNormalWorkHours(selectedCode, shiftObj);
 
       totalOTHours += getShiftOTHours(selectedCode, shiftObj);
-      if (shiftObj.day_type !== 'T' && selectedCode !== '[8L]') {
+      if (shiftObj.day_type !== 'T' && selectedCode !== '[8L]' && selectedCode !== '[NBL]') {
         if (selectedCode.includes('[12ON]') || selectedCode.includes('[12OD]')) {
-          sumNonTConvertedHours += 4 * 1.5;
+          sumNonTConvertedHours += 4 * baseCoeffs.O_day;
         } else {
           sumNonTConvertedHours += cellConvertedHours;
         }
       }
     }
 
-    // Badge text & color
     let badgeText = '';
     let badgeClass = 'tag-OFF';
     if (inCycle) {
       if (shiftObj) {
-        badgeText = shiftObj.day_type;
-        badgeClass = `tag-${shiftObj.day_type}`;
+        if (isCompHolidayShiftCode(selectedCode)) {
+          badgeText = 'NBL';
+          badgeClass = 'tag-L';
+        } else {
+          badgeText = shiftObj.day_type;
+          badgeClass = `tag-${shiftObj.day_type}`;
+        }
       } else if (iso < todayStr) {
         badgeText = 'OFF';
       }
     }
 
+    const optionList = availableShifts.slice();
+    if (selectedCode && !optionList.some(s => s.code === selectedCode)) {
+      optionList.unshift(shiftObj);
+    }
+
     let opts = `<option value="">-- Nghỉ / Trống --</option>`;
-    availableShifts.forEach(s => {
+    optionList.forEach(s => {
       const sel = (s.code === selectedCode) ? 'selected' : '';
       opts += `<option value="${s.code}" ${sel}>${s.code}</option>`;
     });
@@ -1283,7 +1839,11 @@ function renderAll() {
     let valHtml = `<div class="day-val empty">—</div>`;
     if (inCycle && shiftObj) {
       if (currentViewMode === 'Tiền') {
-        valHtml = `<div class="day-val money-mode">${formatNum(cellMoney)} đ</div>`;
+        if (state.baseSalary > 0) {
+          valHtml = `<div class="day-val money-mode">${formatNum(cellMoney)} đ</div>`;
+        } else {
+          valHtml = `<div class="day-val empty">—</div>`;
+        }
       } else {
         valHtml = `<div class="day-val">${formatExact(cellConvertedHours)} giờ</div>`;
       }
@@ -1311,7 +1871,6 @@ function renderAll() {
   document.getElementById('calendarGrid').innerHTML = html;
   syncUndoButtonState();
 
-  // 3. Summary Formulas matching Sheet6
   const actualHours = stdHours - (count8P * 8) - (count12P * 12);
   const paidLeaveHours = (count8P * 8) + (count12P * 12);
   const nightHours = (count12Night * 8) + (count8Night * 8) + (count12ODNight * 8);
@@ -1323,17 +1882,11 @@ function renderAll() {
   document.getElementById('valTotalOT').textContent = formatExact(totalOTHours);
   document.getElementById('valNightHours').textContent = formatExact(nightHours);
 
-  // (1) Base salary (làm tròn xuống phần nguyên)
   const item1 = Math.floor(state.baseSalary);
-
-  // (2) OT + 12h shift extra hours + non-T converted hours (làm tròn xuống từng mục trước khi cộng)
   const extra12Hours = (count12Day * 2 * 0.5) + (count12Night * 2 * 0.8);
   const item2 = Math.floor((extra12Hours + sumNonTConvertedHours) * hourlyRate);
-
-  // (3) Night shift allowance (30% of 8h for [12] 18:00 - 06:00, [8] 22:00 - 06:00, and [12OD] 18:00 - 06:00)
   const item3 = Math.floor(nightHours * 0.3 * hourlyRate);
 
-  // (4) Allowances
   const birthdayAutoBonus = countPSN * 500000;
   const inpHolidayEl = document.getElementById('inpAllowHoliday');
   if (!state.holidayManualOverride || state.allowHoliday === state.lastAutoHoliday) {
@@ -1352,7 +1905,6 @@ function renderAll() {
   const mealAllow = Math.floor((count12Night + count12ONight + countExtraMealShifts) * 30000);
   const item4 = Math.floor(state.allowTravel + state.allowAttend + mealAllow + state.allowHoliday + state.allowPhone);
 
-  // (5) Deductions (làm tròn xuống từng khoản trước khi cộng)
   const dedBHXH = Math.floor(state.bhxhBase * 0.105);
   const dedUnion = Math.floor(state.bhxhBase * 0.005);
   const item5 = dedBHXH + dedUnion;
@@ -1362,7 +1914,7 @@ function renderAll() {
 
   document.getElementById('valIncomeOT').textContent = hasBaseSalary ? `${formatNum(item2)} đ` : '—';
   document.getElementById('valIncomeNight').textContent = hasBaseSalary ? `${formatNum(item3)} đ` : '—';
-  document.getElementById('valAllowMeal').textContent = `${formatNum(mealAllow)} đ`;
+  document.getElementById('valAllowMeal').textContent = `${formatNum(mealAllow)}`;
   document.getElementById('valTotalAllow').textContent = `${formatNum(item4)} đ`;
   document.getElementById('valDeductBHXH').textContent = `${formatNum(dedBHXH)} đ`;
   document.getElementById('valDeductUnion').textContent = `${formatNum(dedUnion)} đ`;
@@ -1381,7 +1933,6 @@ function onShiftChange(iso, code) {
 }
 
 function getWeekKey(d) {
-  // Week bucket anchored on Sunday..Saturday (matching calendar grid columns)
   const sun = new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay());
   return toISODate(sun);
 }
@@ -1389,6 +1940,7 @@ function getWeekKey(d) {
 function getShiftToneClass(code, shiftObj) {
   if (!code || !shiftObj) return '';
   if (code.includes('[8P]') || code.includes('[12P]')) return 'shift-tone-leave';
+  if (isCompHolidayShiftCode(code)) return 'shift-tone-holiday';
   if (code.includes('[8CN]') || code.includes('[12CN]') || shiftObj.day_type === 'CN') return 'shift-tone-sunday';
   if (shiftObj.day_type === 'L') return 'shift-tone-holiday';
   if (shiftObj.day_type === 'O') return 'shift-tone-ot';
@@ -1416,13 +1968,12 @@ function quickAutoFillCycle() {
     ''
   ];
 
-  // 1. Group Mon-Sat (getDay() 1..6) dates that fall inside the current cycle by week
   const weekMonToSat = {};
   let scan = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
   const endNorm = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
 
   while (scan <= endNorm) {
-    const dow = scan.getDay(); // 0=Sun, 1=Mon .. 6=Sat
+    const dow = scan.getDay();
     if (dow >= 1 && dow <= 6) {
       const wk = getWeekKey(scan);
       if (!weekMonToSat[wk]) weekMonToSat[wk] = [];
@@ -1431,8 +1982,6 @@ function quickAutoFillCycle() {
     scan.setDate(scan.getDate() + 1);
   }
 
-  // 2. Fill each week: if the week does NOT have all 6 days (Mon..Sat) inside the cycle,
-  // fill Mon..Sat days in that week with '[8] 06:00 - 14:00'; otherwise use the 48h pattern.
   const filledDates = [];
   let partialWeeksCount = 0;
   let partialDaysFilled = 0;
@@ -1517,7 +2066,6 @@ function normalizeTimeRange(raw) {
   const s = String(raw || '');
   const matches = Array.from(s.matchAll(/(\d{1,2})\s*[:hH]\s*(\d{2})\s*[-–~to/]+\s*(\d{1,2})\s*[:hH]\s*(\d{2})/gi));
   if (matches.length) {
-    // Ưu tiên khung ca 12 tiếng (06:00 - 18:00 hoặc 18:00 - 06:00) nếu có nhiều khung giờ (vd: có kèm khung OT)
     const scored = matches.map(m => {
       const h1 = parseInt(m[1], 10) + parseInt(m[2], 10) / 60;
       const h2 = parseInt(m[3], 10) + parseInt(m[4], 10) / 60;
@@ -1531,7 +2079,6 @@ function normalizeTimeRange(raw) {
     return scored[scored.length - 1].range;
   }
 
-  // Fallback nếu giờ vào và giờ ra tách rời trong chuỗi (vd: 18:00 ... 06:00 hoặc 18h00 ... 06h00)
   const times = Array.from(s.matchAll(/\b(\d{1,2})\s*[:hH]\s*(\d{2})\b/g))
     .map(m => `${String(parseInt(m[1], 10)).padStart(2, '0')}:${m[2]}`);
   const uniqueTimes = Array.from(new Set(times));
@@ -1576,9 +2123,9 @@ function mapRawEntryToShiftCode(entry, isSunday) {
     : (entry.shiftCode || entry.code || entry.CA || entry.ca || '');
   if (rawCode && SHIFT_MAP[String(rawCode).trim()]) {
     const candidate = String(rawCode).trim();
-    const isSunShift = candidate.includes('[8CN]') || candidate.includes('[12CN]');
+    const isSunShift = candidate.includes('[8CN]') || candidate.includes('[12CN]') || candidate.startsWith('[8L]') || candidate.startsWith('[12L]');
     if (isSunday && isSunShift) return candidate;
-    if (!isSunday && !isSunShift) return candidate;
+    if (!isSunday && !(candidate.includes('[8CN]') || candidate.includes('[12CN]'))) return candidate;
   }
 
   const lines = Array.isArray(entry && entry.lines)
@@ -1608,22 +2155,46 @@ function mapRawEntryToShiftCode(entry, isSunday) {
   const hasPaidLeaveTag = /\[8P\]|\[12P\]|NGHỈ PHÉP|\bAL\b|NGHỈ CÓ LƯƠNG/.test(upper);
   const hasOTTag = /12OD|12ON|12O|8O|4O|\bOT\b|TĂNG CA|CANM_OT|OT NGÀY|OT ĐÊM/.test(upper) || hasPositiveOT;
 
-  // 0. Phép sinh nhật ([8PSN] / [PSN] / Nghỉ phép sinh nhật) -> ca [PSN]
+  if (/12NBL|8NBL|\[NBL\]|NGHỈ BÙ LỄ/.test(upper)) {
+    const is12 = /12NBL/.test(upper) || timeRange === '06:00 - 18:00' || timeRange === '18:00 - 06:00';
+    if (timeRange) {
+      const targetPrefix = is12 ? '12NBL' : '8NBL';
+      const exactMatch = SHIFTS.find(s => s.code === `[${targetPrefix}] ${timeRange}`)
+        || SHIFTS.find(s => s.code === `[8NBL] ${timeRange}`)
+        || SHIFTS.find(s => s.code === `[12NBL] ${timeRange}`);
+      if (exactMatch) return exactMatch.code;
+      return `[${targetPrefix}] ${timeRange}`;
+    }
+    return /12NBL/.test(upper) ? '[12NBL] 06:00 - 18:00' : '[NBL]';
+  }
   if (/\[8?PSN\]|PHÉP SINH NHẬT/.test(upper)) {
     return '[PSN]';
   }
 
-  // 1. Nghỉ phép hưởng lương ([8P] / [12P] / Nghỉ phép năm) ưu tiên trước ca nền nếu có tag phép rõ ràng
   if (hasPaidLeaveTag) {
     return (/12P|12\s*TIẾNG|12H/.test(upper) || timeRange === '06:00 - 18:00' || timeRange === '18:00 - 06:00') ? '[12P]' : '[8P]';
   }
 
-  // 2. Nếu có OFF / nghỉ tuần / nghỉ không lương nhưng KHÔNG có giờ ca và KHÔNG có giờ OT dương thì bỏ qua
   if (/\bOFF\b|NGHỈ KHÔNG LƯƠNG|\bKL\b|VẮNG MẶT|CHƯA CÓ CÔNG/.test(upper) && !timeRange && !hasPositiveOT) {
     return '';
   }
 
   if (isSunday) {
+    if (hasHolidayTag || /\[8L\]|\[12L\]/.test(upper)) {
+      const lPool = SHIFTS.filter(s => s.day_type === 'L');
+      if (timeRange) {
+        const lExact = lPool.find(s => s.code.endsWith(timeRange));
+        if (lExact) return lExact.code;
+      }
+
+      if (/\[12L\]|12\s*TIẾNG|12H/.test(upper)) {
+        return /18:00.*06:00/.test(timeRange || upper) ? '[12L] 18:00 - 06:00' : '[12L] 06:00 - 18:00';
+      }
+      if (/22:00.*06:00/.test(timeRange || upper)) return '[8L] 22:00 - 06:00';
+      if (/14:00.*22:00/.test(timeRange || upper)) return '[8L] 14:00 - 22:00';
+      if (/06:00.*14:00/.test(timeRange || upper)) return '[8L] 06:00 - 14:00';
+      return '[8L]';
+    }
     const pool = SHIFTS.filter(s => s.code.includes('[8CN]') || s.code.includes('[12CN]'));
     if (timeRange) {
       const exact = pool.find(s => s.code.endsWith(timeRange));
@@ -1643,7 +2214,6 @@ function mapRawEntryToShiftCode(entry, isSunday) {
 
   const nonSunPool = SHIFTS.filter(s => s.day_type !== 'CN' && !s.code.includes('[8CN]') && !s.code.includes('[12CN]'));
 
-  // [0] Công làm việc bình thường có giờ OT: OT ngày 8.0 -> [8O] 06:00 - 14:00; OT đêm 8.0 -> [8O] 22:00 - 06:00
   if (!isSunday && !hasHolidayTag && !hasPaidLeaveTag) {
     if (otNightVal !== null && otNightVal === 8 && (!otDayVal || otDayVal === 0)) {
       return '[8O] 22:00 - 06:00';
@@ -1661,14 +2231,12 @@ function mapRawEntryToShiftCode(entry, isSunday) {
     if (/12ON/.test(upper)) {
       return '[12ON] 06:00 - 18:00';
     }
-    // [0] Công làm việc ngày thường có giờ OT: OT đêm 8.0 -> [8O] 22:00 - 06:00; OT ngày 8.0 -> [8O] 06:00 - 14:00
     if (otNightVal !== null && otNightVal === 8 && (!otDayVal || otDayVal === 0)) {
       return '[8O] 22:00 - 06:00';
     }
     if (otDayVal !== null && otDayVal === 8 && (!otNightVal || otNightVal === 0)) {
       return '[8O] 06:00 - 14:00';
     }
-    // Suy luận ca OT 12 tiếng từ số giờ OT ngày / OT đêm khi HiStaff ghi CANM_OT mà không ghi khung giờ
     if (otDayVal !== null && otDayVal === 4 && otNightVal !== null && otNightVal >= 8) {
       return '[12O] 18:00 - 06:00';
     }
@@ -1729,8 +2297,6 @@ function inferCycleYMFromRecords(records, parsedObj) {
     const y = parseInt(m[1], 10);
     const mo = parseInt(m[2], 10);
     const day = parseInt(m[3], 10);
-    // Chu kỳ của tháng (y, mo) là 26/(mo-1) -> 25/mo.
-    // Nếu ngày >= 26 thì thuộc chu kỳ của tháng kế tiếp (mo + 1).
     let targetY = y;
     let targetM = mo + (day >= 26 ? 1 : 0);
     if (targetM > 12) {
@@ -1967,6 +2533,8 @@ function loadPreferences() {
 // Init
 loadTheme();
 loadPreferences();
+loadBaseCoeffs();
+loadCoeffPanelState();
 syncMonthPickerUI();
 loadState();
 renderAll();
